@@ -3,8 +3,6 @@
 Godot 4 で作った、地形を走るドリフトゲームです。
 A terrain drift driving game made with Godot 4.
 
-<!-- ここにスクリーンショットかGIFを貼ってください。例: -->
-<!-- ![screenshot](screenshots/screenshot1.png) -->
 
 ---
 
@@ -23,7 +21,7 @@ Terrain3D で作った地形の上を、車でドリフトしながら走るゲ�
 
 ### 動作環境
 
-- Godot 4.x(使用しているバージョンに書き換えてください)
+- Godot 4.7.1.stable
 - アドオン: Terrain3D
 
 ### 遊び方(開き方)
@@ -44,18 +42,11 @@ Terrain3D で作った地形の上を、車でドリフトしながら走るゲ�
 
 ※ キーは実際の設定に合わせて書き換えてください。
 
-### クレジット
 
-使用している素材やアドオンの作者名を書いてください。
 
 - Terrain3D: https://github.com/TokisanGames/Terrain3D
-- (モデル、音、テクスチャなど)
+- sketchfab
 
-### ライセンス
-
-ライセンスを決めたら、ここに書いてください。
-
----
 
 ## English
 
@@ -92,14 +83,3 @@ A drift driving game set on terrain built with Terrain3D.
 | Handbrake | Space |
 
 Please adjust the keys to match your actual input map.
-
-### Credits
-
-List the authors of any assets and addons you use.
-
-- Terrain3D: https://github.com/TokisanGames/Terrain3D
-- (models, sounds, textures, etc.)
-
-### License
-
-Add your license here once you decide on one.
