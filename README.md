@@ -40,13 +40,6 @@ Terrain3D で作った地形の上を、車でドリフトしながら走るゲ�
 | ハンドル | A / D |
 | ハンドブレーキ | Space |
 
-※ キーは実際の設定に合わせて書き換えてください。
-
-
-
-- Terrain3D: https://github.com/TokisanGames/Terrain3D
-- sketchfab
-
 
 ## English
 
@@ -63,7 +56,7 @@ A drift driving game set on terrain built with Terrain3D.
 
 ### Requirements
 
-- Godot 4.x (replace with the exact version you use)
+- Godot 4.7.1.stable
 - Addon: Terrain3D
 
 ### How to Run
@@ -81,5 +74,3 @@ A drift driving game set on terrain built with Terrain3D.
 | Brake / Reverse | S |
 | Steer | A / D |
 | Handbrake | Space |
-
-Please adjust the keys to match your actual input map.
