@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://c7337iarmu4sy"]
+
+[ext_resource type="PackedScene" uid="uid://clrn5nfqx2lh2" path="res://csncars/NPCVehicle4.scn" id="2_036b0"]
+[ext_resource type="PackedScene" uid="uid://bxfy0gfamrsle" path="res://csncars/NPCVehicle2.scn" id="2_dwbse"]
+[ext_resource type="Texture2D" uid="uid://bejbvo61plrmk" path="res://kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://cha67sh7ie6ej" path="res://csncars/NPCVehicle.scn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://72an6ub0xvna" path="res://csncars/NPCVehicle3.scn" id="4_pkg7o"]
+[ext_resource type="Script" uid="uid://dpqqvbrufjr1u" path="res://timercar.gd" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bvo64mgou517c" path="res://csncars/NPCVehicle5.scn" id="5_ioo17"]
+[ext_resource type="Shader" uid="uid://di41rbvj0iqv7" path="res://world.gdshader" id="10_ic0uy"]
+[ext_resource type="Script" uid="uid://cjevh1wqf254v" path="res://camera_map.gd" id="10_wse8f"]
+
+[sub_resource type="Curve3D" id="Curve3D_tlwt5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2r4m"]
+bg_color = Color(0.01, 0.01, 0.01, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 1600
+corner_radius_top_right = 1600
+corner_radius_bottom_right = 1600
+corner_radius_bottom_left = 1600
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvuc7"]
+sky_curve = 0.012370358
+sky_energy_multiplier = 0.2
+sky_cover = ExtResource("2_tlwt5")
+energy_multiplier = 2.8
+
+[sub_resource type="Sky" id="Sky_3djcv"]
+sky_material = SubResource("ProceduralSkyMaterial_uvuc7")
+process_mode = 3
+
+[sub_resource type="Environment" id="Environment_t2r4m"]
+background_mode = 2
+sky = SubResource("Sky_3djcv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tuggp"]
+render_priority = 0
+shader = ExtResource("10_ic0uy")
+
+[sub_resource type="QuadMesh" id="QuadMesh_uvuc7"]
+
+[node name="world" type="Node3D" unique_id=1171141037]
+script = ExtResource("5_036b0")
+npc_car_scenes = Array[PackedScene]([ExtResource("2_dwbse"), ExtResource("4_pkg7o"), ExtResource("2_036b0"), ExtResource("5_ioo17"), ExtResource("4_aqk2v")])
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1919116861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82, 0, 109)
+curve = SubResource("Curve3D_tlwt5")
+
+[node name="Timer" type="Timer" parent="." unique_id=2127950801]
+wait_time = 30.0
+autostart = true
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=2107622791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.633873, 3, 86.154045)
+gizmo_extents = 100.0
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1988735210]
+clip_children = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 240.0
+offset_bottom = 238.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 3.1415927
+theme_override_styles/panel = SubResource("StyleBoxFlat_t2r4m")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer" unique_id=164163829]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/SubViewportContainer" unique_id=1809564818]
+handle_input_locally = false
+size = Vector2i(250, 250)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="PanelContainer/SubViewportContainer/SubViewport" unique_id=1766068743]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -95, 87, 64.57209)
+projection = 1
+size = 97.0
+near = 0.001
+far = 500.0
+script = ExtResource("10_wse8f")
+
+[node name="noon" type="WorldEnvironment" parent="." unique_id=2056929313]
+environment = SubResource("Environment_t2r4m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="noon" unique_id=838668907]
+transform = Transform3D(0.927365, 0.10202431, -0.3599795, 0.3163673, 0.2998588, 0.89999807, 0.19976471, -0.9485124, 0.24580142, -46.69373, 2.4602537, 67.223854)
+light_color = Color(0.6360176, 0.6544229, 0.76025075, 1)
+light_energy = 0.531
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 16.0
+light_angular_distance = 24.94
+light_specular = 0.0
+light_bake_mode = 1
+light_cull_mask = 4294966303
+shadow_enabled = true
+shadow_bias = 5.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = 16.0
+shadow_opacity = 0.82
+shadow_blur = 0.2
+shadow_caster_mask = 4294966303
+directional_shadow_mode = 0
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 173.2
+directional_shadow_pancake_size = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1707476267]
+material_override = SubResource("ShaderMaterial_tuggp")
+mesh = SubResource("QuadMesh_uvuc7")

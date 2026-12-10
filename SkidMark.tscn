@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dkbxcpr6sayvc"]
+
+[ext_resource type="Script" uid="uid://lxshbkrj8rrk" path="res://skid_mark.gd" id="1_5cygf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tey2"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.7058824)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_t2r4m"]
+
+[node name="SkidMark" type="MeshInstance3D" unique_id=73400757]
+material_override = SubResource("StandardMaterial3D_7tey2")
+mesh = SubResource("ImmediateMesh_t2r4m")
+script = ExtResource("1_5cygf")

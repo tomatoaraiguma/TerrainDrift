@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c7337iarmu4sy"]
+
+[ext_resource type="PackedScene" uid="uid://dnktq7hpojrdk" path="res://Tomatocity.glb" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://bejbvo61plrmk" path="res://kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://cn3cd8dhy0u2c" path="res://player.scn" id="3_tlwt5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uvuc7"]
+sky_curve = 0.012370358
+sky_energy_multiplier = 0.25
+sky_cover = ExtResource("2_tlwt5")
+energy_multiplier = 2.8
+
+[sub_resource type="Sky" id="Sky_3djcv"]
+sky_material = SubResource("ProceduralSkyMaterial_uvuc7")
+process_mode = 3
+
+[sub_resource type="Environment" id="Environment_t2r4m"]
+background_mode = 2
+sky = SubResource("Sky_3djcv")
+
+[node name="world" type="Node3D" unique_id=1171141037]
+
+[node name="Tomatocity" parent="." unique_id=1248817467 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2056929313]
+environment = SubResource("Environment_t2r4m")
+
+[node name="Playr" parent="." unique_id=332234847 instance=ExtResource("3_tlwt5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.966241, 26.748692, -100.64103)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=838668907]
+transform = Transform3D(0.92736495, 0.102024704, -0.35997927, 0.31636727, 0.29985893, 0.899998, 0.1997647, -0.94851226, 0.2458015, -46.69373, 2.4602537, 67.223854)
+light_color = Color(1, 0.857, 0.74, 1)
+light_energy = 1.839
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 16.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = 16.0
+shadow_blur = 0.0
+shadow_caster_mask = 4294966303
+directional_shadow_mode = 0
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 173.2
+directional_shadow_pancake_size = 0.0
+sky_mode = 1

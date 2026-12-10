@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://c54mlyakk0f83"]
+
+[ext_resource type="Script" uid="uid://dk140c27ffwnb" path="res://serect_menu.gd" id="1_d60aw"]
+[ext_resource type="Shader" uid="uid://c6cexd8ke5dy4" path="res://background.gdshader" id="2_4n7f7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4n7f7"]
+shader = ExtResource("2_4n7f7")
+shader_parameter/bg_color = Color(0.01, 0.01, 0.02, 1)
+shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/camera_speed = 0.05
+shader_parameter/flare_sharpness = 100.0
+
+[sub_resource type="FontVariation" id="FontVariation_4n7f7"]
+variation_embolden = 1.45
+
+[sub_resource type="LabelSettings" id="LabelSettings_t2r4m"]
+font = SubResource("FontVariation_4n7f7")
+font_size = 80
+font_color = Color(1, 1, 1, 0)
+outline_size = 10
+shadow_size = 20
+shadow_color = Color(1, 1, 1, 0)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3djcv"]
+font_size = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4n7f7"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsux4"]
+bg_color = Color(0.18850857, 0.5127618, 0.99999994, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d60aw"]
+bg_color = Color(1, 1, 1, 0.54509807)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Control" type="Control" unique_id=150927411]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_d60aw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=887874372]
+material = SubResource("ShaderMaterial_4n7f7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tytle" type="Label" parent="." unique_id=1427393831]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 71.0
+offset_right = 948.0
+offset_bottom = 195.0
+text = "Select your vehicle"
+label_settings = SubResource("LabelSettings_t2r4m")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=107685635]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 177.0
+offset_bottom = 246.0
+grow_horizontal = 2
+text = "Nomal"
+label_settings = SubResource("LabelSettings_3djcv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1717702532]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -69.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="nomal car" type="Button" parent="HBoxContainer" unique_id=1621479163]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_4n7f7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gsux4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d60aw")
+text = "Nomal car"
+
+[node name="drift car" type="Button" parent="HBoxContainer" unique_id=1872509402]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_4n7f7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gsux4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d60aw")
+text = " Drift car"
+
+[node name="Label2" type="Label" parent="." unique_id=943249628]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 358.0
+offset_bottom = 427.0
+grow_horizontal = 2
+text = "Unconventional"
+label_settings = SubResource("LabelSettings_3djcv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=115597968]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 103.0
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Quad-Steer Basic" type="Button" parent="HBoxContainer2" unique_id=6556177]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_4n7f7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gsux4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d60aw")
+text = "Quad-Steer Basic"
+
+[node name="Aisle Avenger" type="Button" parent="HBoxContainer2" unique_id=2036472484]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_4n7f7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gsux4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d60aw")
+text = "Aisle Avenger"
+
+[connection signal="pressed" from="HBoxContainer/nomal car" to="." method="_on_nomal_car_pressed"]
+[connection signal="pressed" from="HBoxContainer/drift car" to="." method="_on_drift_car_pressed"]
+[connection signal="pressed" from="HBoxContainer2/Quad-Steer Basic" to="." method="_on_nomal_car_pressed"]
+[connection signal="pressed" from="HBoxContainer2/Aisle Avenger" to="." method="_on_drift_car_pressed"]
